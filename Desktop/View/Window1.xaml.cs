@@ -46,7 +46,7 @@ namespace Desktop
             TextBox_ConfirmPassword.LostFocus += TextBox_ConfirmPassword_LostFocus;
         }
 
-        //установка подсказки
+ 
         private void SetPlaceholder(TextBox textBox, string placeholder)
         {
             if (string.IsNullOrEmpty(textBox.Text) || textBox.Text == placeholder)
@@ -56,7 +56,7 @@ namespace Desktop
             }
         }
 
-        //очистка подсказки
+ 
         private void ClearPlaceholder(TextBox textBox)
         {
 
@@ -119,7 +119,7 @@ namespace Desktop
                     return;
                 }
 
-                // Валидация данных
+      
                 if (!validator.IsValidUsername(username))
                 {
                     MessageBox.Show("Имя пользователя должно содержать не менее 3 символов.", "Ошибка",
@@ -148,7 +148,7 @@ namespace Desktop
                     return;
                 }
 
-                // Регистрация пользователя через репозиторий
+               
                 bool registrationSuccess = _userRepository.RegisterUser(username, password, email);
 
                 if (registrationSuccess)
@@ -222,7 +222,7 @@ namespace Desktop
         }
     }
 
-    //проверка валидации
+
     public class InputValidator
     {
         public bool IsValidEmail(string email)

@@ -45,7 +45,7 @@ namespace Desktop
             LoadSavedPhoto();
         }
 
-        //загрузка и установка фотографии
+   
         public void SetUserPhoto(BitmapImage photo)
         {
             _userPhoto = photo;
@@ -60,7 +60,7 @@ namespace Desktop
             }
         }
 
-        //загрузка сохр фото
+
         private void LoadSavedPhoto()
         {
             try
@@ -73,7 +73,6 @@ namespace Desktop
                     string savedPath = File.ReadAllText(configFile);
                     if (File.Exists(savedPath))
                     {
-                        //фото из файла
                         BitmapImage bitmap = new BitmapImage();
                         bitmap.BeginInit();
                         bitmap.UriSource = new Uri(savedPath);
@@ -126,7 +125,7 @@ namespace Desktop
 
 
 
-        //создание
+        
         private void OnTaskCreated(Task newTask)
         {
             _tasks[newTask.Id] = newTask;
@@ -147,7 +146,6 @@ namespace Desktop
             _completedTasks = new Dictionary<string, Task>();
         }
 
-        //загрузка задач
         private void LoadTasks(string category = "Все")
         {
             TasksPanel.Children.Clear();
@@ -161,7 +159,7 @@ namespace Desktop
                 ? _tasks.Values
                 : _tasks.Values.Where(t => t.Category == category);
 
-            // Если нет задач, показываем сообщение
+        
             if (!tasksToShow.Any())
             {
                 var noTasksText = new TextBlock
@@ -184,7 +182,7 @@ namespace Desktop
             }
         }
 
-        //истоиия
+     
         private void LoadHistory(string category = "Все")
         {
             TasksPanel.Children.Clear();
@@ -219,7 +217,7 @@ namespace Desktop
             }
         }
 
-        //перемещение между списками
+      
         private void MoveTaskToHistory(Task task)
         {
             _tasks.Remove(task.Id);
@@ -244,7 +242,7 @@ namespace Desktop
 
 
 
-        //когда задача выполнена
+
         private void CheckBox_Checked(object sender, RoutedEventArgs e)
         {
             if (!_isHistoryMode && sender is CheckBox checkBox)
@@ -263,7 +261,7 @@ namespace Desktop
         }
 
 
-        //отметка выполнен
+    
         private void CompleteTask_Click(object sender, RoutedEventArgs e)
         {
             if (!_isHistoryMode && !string.IsNullOrEmpty(_currentSelectedTaskId) && _tasks.ContainsKey(_currentSelectedTaskId))
@@ -277,7 +275,6 @@ namespace Desktop
             }
         }
 
-        //обновл заголов
         private void UpdateHeaderText(string text)
         {
             SelectedTaskTitle.Text = text;
@@ -318,7 +315,7 @@ namespace Desktop
             OtdyhButton.Visibility = Visibility.Visible;
         }
 
-        //сброс стилей кнопок
+    
         private void ResetCategoryButtons()
         {
             DomButton.Background = Brushes.White;
@@ -334,7 +331,7 @@ namespace Desktop
             OtdyhButton.BorderBrush = Brushes.White;
         }
 
-        //переключение категорий
+
         private void DomButton_Click(object sender, RoutedEventArgs e)
         {
             if (_isHistoryMode)
@@ -375,7 +372,7 @@ namespace Desktop
                 LoadTasks("Все");
         }
 
-        //создание элемента задачи
+      
         private Border CreateTaskBorder(Task task)
         {
             var border = new Border
@@ -406,7 +403,7 @@ namespace Desktop
 
             var stackPanel = new StackPanel();
 
-            //о задаче
+           
             var titleTextBlock = new TextBlock
             {
                 Text = task.Title,
@@ -432,7 +429,7 @@ namespace Desktop
             grid.Children.Add(checkBox);
             grid.Children.Add(stackPanel);
 
-            //привязка события 
+          
             border.Child = grid;
             border.MouseLeftButtonDown += (s, e) => Task_MouseLeftButtonDown(s, e, task);
 
@@ -521,10 +518,10 @@ namespace Desktop
 
         private void Task_MouseLeftButtonDown(object sender, MouseButtonEventArgs e, Task task)
         {
-            // сбрас выделение для всех задач
+           
             if (_isHistoryMode)
             {
-                //  режиме истории сбрасываем стиль для всех задач в истории
+              
                 foreach (var completedTask in _completedTasks.Values)
                 {
                     if (completedTask.TaskBorder != null)
@@ -536,7 +533,7 @@ namespace Desktop
             }
             else
             {
-                //  режиме задач сбрасываем стиль для всех активных задач
+              
                 foreach (var activeTask in _tasks.Values)
                 {
                     if (activeTask.TaskBorder != null)
@@ -547,7 +544,7 @@ namespace Desktop
                 }
             }
 
-            // выдел выбранную задачу
+  
             if (sender is Border selectedBorder)
             {
                 if (_isHistoryMode)
@@ -566,7 +563,7 @@ namespace Desktop
             }
         }
 
-        //показ деталей
+   
         private void ShowTaskDetails(Task task)
         {
             TaskDetailsContent.Visibility = Visibility.Visible;
@@ -576,7 +573,7 @@ namespace Desktop
             TaskDate.Text = task.Date;
             TaskDescription.Text = task.Description;
 
-            //  скрывание кнопки управления в режиме истории
+   
             if (_isHistoryMode)
             {
                 CompleteButton.Visibility = Visibility.Collapsed;
@@ -611,7 +608,6 @@ namespace Desktop
             return null;
         }
 
-        //стиль выполненных задач
         private void ApplyCompletedStyle(Task task)
         {
             if (task.TaskBorder != null)
@@ -629,7 +625,7 @@ namespace Desktop
 
 
 
-        //удаление
+
         private void DeleteTask_Click(object sender, RoutedEventArgs e)
         {
             if (!_isHistoryMode && !string.IsNullOrEmpty(_currentSelectedTaskId) && _tasks.ContainsKey(_currentSelectedTaskId))
@@ -654,7 +650,7 @@ namespace Desktop
                 }
             }
         }
-        //визуал шаблон
+
         private ControlTemplate CreateCheckBoxTemplate()
         {
             var template = new ControlTemplate(typeof(CheckBox));
@@ -678,7 +674,7 @@ namespace Desktop
             template.VisualTree = gridFactory;
             return template;
         }
-        //+ задача
+     
         public void AddNewTask(Task newTask)
         {
 

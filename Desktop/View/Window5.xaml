@@ -158,6 +158,6 @@
                 </StackPanel>
             </ScrollViewer>
         </Border>
-        <Image x:Name="UserPhotoImage"  Margin="6,12,447,340" Source="/Image2.png" Stretch="Fill" Grid.Column="1"/>
+        <Image x:Name="UserPhotoImage"  Margin="6,12,447,340" Source="/Image/Image2.png" Stretch="Fill" Grid.Column="1"/>
     </Grid>
 </Window>

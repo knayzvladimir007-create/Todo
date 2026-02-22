@@ -6,6 +6,9 @@ MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Desktop", "Desktop\Desktop.csproj", "{226F4555-0DD0-4D3A-99A5-DEEB59D7DC9F}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Entities", "Entities\Entities.csproj", "{FFC4BB82-283F-4670-84AE-786BEBF26579}"
+	ProjectSection(ProjectDependencies) = postProject
+		{226F4555-0DD0-4D3A-99A5-DEEB59D7DC9F} = {226F4555-0DD0-4D3A-99A5-DEEB59D7DC9F}
+	EndProjectSection
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

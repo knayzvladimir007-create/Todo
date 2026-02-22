@@ -6,7 +6,6 @@ namespace Desktop
 {
     public partial class Window6 : Window
     {
-        //  для передачи созданной задачи
         public static event Action<Window5.Task> TaskCreated;
 
         public Window6()
@@ -92,10 +91,10 @@ namespace Desktop
 
             try
             {
-                // создание новой задачи
+     
                 var newTask = new Window5.Task
                 {
-                    Id = Guid.NewGuid().ToString(), //  уникальный ID
+                    Id = Guid.NewGuid().ToString(),
                     Title = TitleTextBox.Text.Trim(),
                     Category = ((ComboBoxItem)CategoryComboBox.SelectedItem).Content?.ToString() ?? "Без категории",
                     Description = DescriptionTextBox?.Text?.Trim() ?? "",
@@ -104,7 +103,6 @@ namespace Desktop
                     IsCompleted = false
                 };
 
-                // вызов событие с созданной задачей
                 TaskCreated?.Invoke(newTask);
 
                 MessageBox.Show($"Задача создана!\n" +

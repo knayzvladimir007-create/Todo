@@ -55,7 +55,7 @@ namespace Desktop
             ChangeUserPhoto();
         }
 
-        //выбор нового фото
+      
         private void ChangeUserPhoto()
         {
             try
@@ -98,15 +98,15 @@ namespace Desktop
             }
         }
 
-        //загрузка и отобнажение фото
+
         private bool LoadAndDisplayImage(string imagePath)
         {
             try
             {
                 BitmapImage bitmap = new BitmapImage();
                 bitmap.BeginInit();
-                bitmap.UriSource = new Uri(imagePath);//путь
-                bitmap.CacheOption = BitmapCacheOption.OnLoad;//загрузка в память
+                bitmap.UriSource = new Uri(imagePath);
+                bitmap.CacheOption = BitmapCacheOption.OnLoad;
                 bitmap.EndInit();
 
                 if (UserPhotoImage != null)
@@ -131,7 +131,7 @@ namespace Desktop
             }
         }
 
-        //фото по умолчанию
+       
         private void LoadDefaultPhoto()
         {
             try
@@ -157,7 +157,7 @@ namespace Desktop
         }
 
 
-        //сохранение пути фото
+
         private void SavePhotoPath(string photoPath)
         {
             try
@@ -175,7 +175,7 @@ namespace Desktop
             }
         }
 
-        //загрузка фото
+   
         private void LoadPhoto()
         {
             try

@@ -38,7 +38,7 @@
         <Rectangle Fill="Black" Margin="0,105,679,0" Grid.ColumnSpan="2" />
         <Label x:Name="Добро_пожаловать_" Content="Добро пожаловать!" HorizontalAlignment="Left" Margin="261,97,0,0" VerticalAlignment="Top" FontSize="30" Grid.Column="1"/>
         <Label x:Name="Добро_пожаловать__Копировать" Content="Создайте свою первую &#xD;&#xA;задачу!" HorizontalAlignment="Left" Margin="261,160,0,0" VerticalAlignment="Top" FontSize="30" Grid.Column="1"/>
-        <Image x:Name="UserPhotoImage"  Margin="73,10,577,342" Source="Image/Image2.png" Stretch="Fill" Grid.Column="1"/>
+        <Image x:Name="UserPhotoImage"  Margin="73,10,577,342" Source="/Image2.png" Stretch="Fill" Grid.Column="1"/>
 
         <Button HorizontalContentAlignment="Left" Padding="20,0,0,0" Content="Выход" HorizontalAlignment="Left" VerticalAlignment="Top" Height="65" Width="106" Foreground="Black" Click="ExitButton_Click" BorderBrush="#FFDDDDDD" FontSize="10" Margin="0,1,0,0" Grid.ColumnSpan="2"/>
         <Button  x:Name="ChangePhotoButton" HorizontalContentAlignment="Left" Padding="20,0,0,0" VerticalContentAlignment="Top" Content="Изменить&#xD;&#xA;фото&#xD;&#xA;профиля" HorizontalAlignment="Left" Margin="0,51,0,0" VerticalAlignment="Top" Height="54" Width="106" Foreground="Black"  BorderBrush="#FFDDDDDD" FontSize="10" Click="ChangePhotoButton_Click" Grid.ColumnSpan="2">

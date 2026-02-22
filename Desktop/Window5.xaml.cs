@@ -45,7 +45,6 @@ namespace Desktop
             LoadSavedPhoto();
         }
 
-        //загрузка и установка фотографии
         public void SetUserPhoto(BitmapImage photo)
         {
             _userPhoto = photo;
@@ -60,7 +59,6 @@ namespace Desktop
             }
         }
 
-        //загрузка сохр фото
         private void LoadSavedPhoto()
         {
             try
@@ -126,7 +124,7 @@ namespace Desktop
 
 
 
-        //создание
+   
         private void OnTaskCreated(Task newTask)
         {
             _tasks[newTask.Id] = newTask;
